@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Low Tide 🌊</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<section id="auth-screen">
+  <h1>Low Tide 🌊</h1>
+  <p class="subtitle">A calm place to talk</p>
+
+  <input
+    id="usernameInput"
+    type="text"
+    placeholder="Username"
+    autocomplete="off"
+  />
+  <button id="loginBtn">Enter</button>
+
+  <p id="auth-error"></p>
+</section>
+
+<!-- MAIN APP -->
+<section id="app" class="hidden">
+
+  <!-- HEADER -->
+  <header>
+    <span id="status">online</span>
+    <span id="currentUser"></span>
+  </header>
+
+  <main>
+
+    <!-- CHAT PANEL -->
+    <div class="panel chat">
+      <h3>Chat</h3>
+
+      <div id="messages"></div>
+
+      <form id="messageForm" class="input-row">
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Type a message…"
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side">
+
+      <!-- USERS -->
+      <div class="panel">
+        <h3>Users</h3>
+        <ul id="userList"></ul>
+      </div>
+
+      <!-- CREATE POLL -->
+      <div class="panel">
+        <h3>Create Poll</h3>
+
+        <input
+          id="pollQuestionInput"
+          type="text"
+          placeholder="Poll question"
+        />
+
+        <div id="pollOptions">
+          <!-- option inputs inserted dynamically -->
+        </div>
+
+        <button id="addOptionBtn">Add Option</button>
+
+        <select id="pollExpiry">
+          <option value="3600">Expires in 1 hour</option>
+          <option value="21600">Expires in 6 hours</option>
+          <option value="86400" selected>Expires in 24 hours</option>
+        </select>
+
+        <button id="createPollBtn">Create Poll</button>
+      </div>
+
+      <!-- ACTIVE POLLS -->
+      <div class="panel">
+        <h3>Active Polls</h3>
+        <div id="polls"></div>
+      </div>
+
+      <!-- BOTTLES -->
+      <div class="panel">
+        <h3>Message in a Bottle</h3>
+
+        <input
+          id="bottleInput"
+          type="text"
+          placeholder="Write something for a stranger…"
+        />
+        <button id="sendBottleBtn">Send Bottle</button>
+
+        <div id="bottles"></div>
+      </div>
+
+    </div>
+  </main>
+</section>
+
+<script src="client.js"></script>
+</body>
+</html>
